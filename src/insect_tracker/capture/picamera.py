@@ -21,7 +21,7 @@ class PiCameraSource(FrameSource):
             ) from exc
 
         self._picam2 = Picamera2()
-        config = self._picam2.create_preview_configuration(main={"size": resolution})
+        config = self._picam2.create_preview_configuration(main={"size": resolution, "format": "RGB888"})
         self._picam2.configure(config)
         self._picam2.start()
         self._frame_index = 0

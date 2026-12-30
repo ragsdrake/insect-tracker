@@ -2,16 +2,19 @@
 # Einzelne Werte lassen sich per --source/--config Argumenten der CLI überschreiben.
 
 source:
-  type: webcam        # webcam | picamera | video_file
+  type: webcam        # webcam | picamera | video_file | esp32
   device_index: 0      # genutzt von webcam
   video_path: null     # genutzt von video_file
+  url: null            # genutzt von esp32, z. B. http://beecam1.local/capture
+  interval: 1.0        # genutzt von esp32: Sekunden zwischen zwei Bildern
+  name: null           # Name der Kamera/Blüte; ohne Angabe wird source.type gespeichert
 
 detector:
-  weights: models/insect_yolo.pt   # Eigenes IP102-YOLO-Modell (102 Schädlingsklassen).
-                                     # Datei liegt nicht im Repo (siehe .gitignore) -
-                                     # lokal nach dem Training dort ablegen.
+  weights: yolov8n.pt     # Platzhalter (COCO). Eigenes Modell liegt nicht im Repo,
+                          # lokal z. B. als models/beecam.pt ablegen und hier eintragen.
   confidence: 0.35
-  device: cuda            # cpu | cuda | mps
+  device: cpu             # cpu | cuda | mps
+  imgsz: 1600             # Bildgröße bei der Erkennung; kleine Insekten brauchen viel Auflösung
 
 tracker:
   iou_threshold: 0.3

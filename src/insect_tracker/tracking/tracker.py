@@ -45,6 +45,10 @@ class IOUTracker:
         self._tracks: dict[int, Track] = {}
         self._next_id = count(1)
 
+    def start_after(self, track_id: int) -> None:
+        """Vergibt neue IDs erst nach `track_id` (damit Neustarts nichts doppeln)."""
+        self._next_id = count(track_id + 1)
+
     def update(self, detections: list[Detection]) -> list[Track]:
         unmatched = list(range(len(detections)))
         matched_track_ids: set[int] = set()

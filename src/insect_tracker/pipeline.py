@@ -4,7 +4,7 @@ from typing import Any
 
 from .capture.base import Frame, FrameSource
 from .detection.base import Detector
-from .storage.db import Sighting, init_db, insert_sighting
+from .storage.db import Sighting, get_max_track_id, init_db, insert_sighting
 from .tracking.tracker import IOUTracker, Track
 
 OnFrameCallback = Callable[[Frame, list[Track]], None]
@@ -35,6 +35,7 @@ class Pipeline:
 
     def run(self, on_frame: OnFrameCallback | None = None) -> None:
         self._conn = init_db(self.db_path)
+        self.tracker.start_after(get_max_track_id(self._conn, self.source_name))
         try:
             with self.source:
                 for frame in self.source:
@@ -49,6 +50,8 @@ class Pipeline:
     def _store_tracks(self, tracks: list[Track], frame: Frame) -> None:
         assert self._conn is not None
         for track in tracks:
+            if track.missed:  # in diesem Frame nicht gesehen -> keine neue Sichtung
+                continue
             insert_sighting(
                 self._conn,
                 Sighting(
@@ -80,5 +83,5 @@ def build_pipeline(config: dict[str, Any], source_override: str | None = None) -
         detector=detector,
         tracker=tracker,
         db_path=config["storage"]["db_path"],
-        source_name=source_config["type"],
+        source_name=source_config.get("name") or source_config["type"],
     )

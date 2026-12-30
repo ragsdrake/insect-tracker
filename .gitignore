@@ -8,7 +8,12 @@ dist/
 
 # runtime artifacts
 data/*.db
-models/*.pt
+*.pt
+*.onnx
+runs/
+
+# WLAN-Zugangsdaten der Kameras
+firmware/**/secrets.h
 uploads/
 
 # lokale Trainings-Datensätze (Bilder/Labels nicht committen, nur Platzhalter)

@@ -51,6 +51,11 @@ def insert_sighting(conn: sqlite3.Connection, sighting: Sighting) -> None:
     conn.commit()
 
 
+def get_max_track_id(conn: sqlite3.Connection, source: str) -> int:
+    row = conn.execute("SELECT MAX(track_id) FROM sightings WHERE source = ?", (source,)).fetchone()
+    return row[0] or 0
+
+
 def get_recent_sightings(conn: sqlite3.Connection, limit: int = 50) -> list[dict]:
     cursor = conn.execute(
         "SELECT * FROM sightings ORDER BY timestamp DESC LIMIT ?", (limit,)
@@ -62,7 +67,7 @@ def get_recent_sightings(conn: sqlite3.Connection, limit: int = 50) -> list[dict
 def get_species_counts(conn: sqlite3.Connection) -> list[dict]:
     cursor = conn.execute(
         """
-        SELECT species, COUNT(DISTINCT track_id) AS track_count, COUNT(*) AS sighting_count
+        SELECT species, COUNT(DISTINCT source || ':' || track_id) AS track_count, COUNT(*) AS sighting_count
         FROM sightings
         GROUP BY species
         ORDER BY track_count DESC

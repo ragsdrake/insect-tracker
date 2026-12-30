@@ -7,15 +7,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Insekten-Tracker: Kamera -> Erkennung -> Tracking")
     parser.add_argument("--config", default="configs/default.yaml", help="Pfad zur Config-Datei")
     parser.add_argument(
-        "--source", choices=["webcam", "picamera", "video_file"], default=None,
+        "--source", choices=["webcam", "picamera", "video_file", "esp32"], default=None,
         help="Überschreibt source.type aus der Config",
     )
     parser.add_argument("--video-path", default=None, help="Pfad zur Videodatei (nur source=video_file)")
+    parser.add_argument("--url", default=None, help="Bild-URL der Kamera (nur source=esp32)")
+    parser.add_argument("--name", default=None, help="Name der Kamera/Blüte, wird mit jeder Sichtung gespeichert")
     args = parser.parse_args()
 
     config = load_config(args.config)
-    if args.video_path:
-        config["source"]["video_path"] = args.video_path
+    for key, value in (("video_path", args.video_path), ("url", args.url), ("name", args.name)):
+        if value:
+            config["source"][key] = value
 
     from .pipeline import build_pipeline
 

@@ -28,3 +28,6 @@ insect-tracker-api = "insect_tracker.cli:serve"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"insect_tracker.api" = ["static/*", "templates/*"]

@@ -19,15 +19,16 @@ README, Code-Kommentare und Roadmap daran angleichen.
 - [ ] Zuerst auf dem PC prüfen: Gibt es das trainierte Modell (`best.pt`), und welche Klassen und
       Messwerte hat es? Nur Zahlen ins README schreiben, die im Trainingslauf stehen. Weicht das
       Modell von den Angaben oben ab, zuerst Tim fragen und dann diese Datei berichtigen.
-- [ ] `README.md`, Abschnitt "Stand": Der Satz, dass es noch kein eigenes Modell gibt, ist veraltet.
-- [ ] `README.md`, "Wichtiger Hinweis zum Erkennungsmodell": klarstellen, dass im Repo nur die
+      (30.12.2026: auf dem MacBook nur IP102-Testläufe gefunden, kein Modell mit diesen Klassen.)
+- [x] `README.md`, Abschnitt "Stand": Der Satz, dass es noch kein eigenes Modell gibt, ist veraltet.
+- [x] `README.md`, "Wichtiger Hinweis zum Erkennungsmodell": klarstellen, dass im Repo nur die
       COCO-Gewichte als Platzhalter eingetragen sind und das eigene Modell getrennt liegt.
-- [ ] `README.md`, IP102 und Schmetterlinge: als optionale Erweiterung beschreiben, nicht als
+- [x] `README.md`, IP102 und Schmetterlinge: als optionale Erweiterung beschreiben, nicht als
       einzigen Weg zum eigenen Modell.
-- [ ] `README.md`, Roadmap: ersten Punkt anpassen, ESP32-Kameras ergänzen.
-- [ ] `README.md`, Kontakt: alte Mailadresse durch die oben ersetzen.
-- [ ] CAD-Programme im README: FreeCAD im Beruf; Fusion 360, Onshape und Tinkercad im Studium.
-- [ ] Profil-Repo `ragsdrake/ragsdrake`: dieselben Angaben zu Modell, Kontakt und CAD übernehmen.
+- [x] `README.md`, Roadmap: ersten Punkt anpassen, ESP32-Kameras ergänzen.
+- [x] `README.md`, Kontakt: alte Mailadresse durch die oben ersetzen.
+- [x] CAD-Programme im README: FreeCAD im Beruf; Fusion 360, Onshape und Tinkercad im Studium.
+- [x] Profil-Repo `ragsdrake/ragsdrake`: dieselben Angaben zu Modell, Kontakt und CAD übernehmen.
 
 ## Regeln
 
